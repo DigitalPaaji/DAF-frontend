@@ -163,16 +163,18 @@ return (
      
 
 <section className="relative w-full overflow-hidden bg-gray-100 dark:bg-gray-900">
-  <div className="relative h-[160px] w-full sm:h-[240px] md:h-[320px] lg:h-[400px]">
+  <div className="relative ">
 
  
     <Image
       src={desktopBanner}
       alt="Category Banner"
-      fill
+    
       priority
-      sizes="100vw"
-      className="hidden object-cover md:block"
+      height={600}
+      width={2000}
+      
+      className="hidden md:block h-[500px]  w-full"
     />
 
  
