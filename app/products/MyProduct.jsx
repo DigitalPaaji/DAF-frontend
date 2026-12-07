@@ -1,6 +1,6 @@
 "use client"
-import React, { useEffect, useRef, useState } from 'react'
-import { base_url } from '../components/Store/utils';
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { base_url, img_url } from '../components/Store/utils';
 import axios from 'axios';
 import { useSelector } from 'react-redux';
 import Link from 'next/link';
@@ -46,10 +46,20 @@ const [totalPages, setTotalPages] = useState(1);
  const selectedSort = searchParams.get("sort") || "newest";
  const min = searchParams.get("min") || 0;
  const max = searchParams.get("max") || 50000;
+ const defaultBanner = {desktop:"/Images/banner.webp",mobile:"/Images/banner.webp"}
+ const [selectBanner,setSelectBanner]=useState(defaultBanner)
 
-
-
-
+const selectedCategoryData = useMemo(() => {
+  return categories.find(
+    (item) => item.slug === selectedCategory
+  );
+}, [categories, selectedCategory]);
+const desktopBanner = selectedCategoryData?.desktop
+  ? `${img_url}${selectedCategoryData.desktop}`
+  : "/Images/banner.webp";
+  const mobileBanner = selectedCategoryData?.mobile
+  ? `${img_url}${selectedCategoryData.mobile}`
+  : desktopBanner;
 const updateSearchParams =  (key, value) => {
   const updateParams = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -140,47 +150,47 @@ const updateSearchParams =  (key, value) => {
     });
   };
 
-
 useEffect(()=>{
   fetchProducts()
 },[selectedCategory,selectedSort,min,max,currentPage])
 
 
-  return (
+
+
+
+return (
     <div className='min-h-screen'>
-      <section className="relative flex min-h-[300px] items-center justify-center overflow-hidden px-4 py-20 md:min-h-[400px]">
-        <div className="absolute inset-0">
-          <Image
-            src="/Images/banner.webp"
-            alt={"banner"}
-            fill
-            priority
-            className="object-cover"
-          />
-        </div>
+     
 
-        <div className="relative z-10 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-4 font-serif text-3xl text-[#3A2A21] md:text-5xl"
-          >
-            {/* {categoryTitle} */}
-          </motion.h1>
+<section className="relative w-full overflow-hidden bg-gray-100 dark:bg-gray-900">
+  <div className="relative h-[160px] w-full sm:h-[240px] md:h-[320px] lg:h-[400px]">
 
-          <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-[0.18em] text-[#3A2A21]/65">
-            <Link href="/" className="hover:text-[#8B5A2B]">
-              Home
-            </Link>
-            <span>/</span>
-            <span>Shop</span>
-           
-           {selectedCategory && <span>/ {selectedCategory.split("-").join(" ")}</span>}
-            
+ 
+    <Image
+      src={desktopBanner}
+      alt="Category Banner"
+      fill
+      priority
+      sizes="100vw"
+      className="hidden object-cover md:block"
+    />
 
-          </div>
-        </div>
-      </section>
+ 
+    <Image
+      src={mobileBanner}
+      alt="Category Banner"
+      fill
+      priority
+      sizes="100vw"
+      className="object-cover md:hidden"
+    />
+
+  </div>
+</section>
+
+
+
+
 
 
 <section className="px-4 py-12 md:px-12 md:py-16 xl:px-72">
