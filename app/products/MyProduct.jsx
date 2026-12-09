@@ -59,7 +59,7 @@ const desktopBanner = selectedCategoryData?.desktop
   : "/Images/banner.webp";
   const mobileBanner = selectedCategoryData?.mobile
   ? `${img_url}${selectedCategoryData.mobile}`
-  : desktopBanner;
+  : "/Images/banner.webp";
 const updateSearchParams =  (key, value) => {
   const updateParams = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -174,17 +174,17 @@ return (
       height={600}
       width={2000}
       
-      className="hidden md:block h-[500px]  w-full"
+      className="hidden md:block h-auto  w-full"
     />
 
  
     <Image
       src={mobileBanner}
       alt="Category Banner"
-      fill
-      priority
-      sizes="100vw"
-      className="object-cover md:hidden"
+        priority
+      height={600}
+      width={2000}
+      className=" md:hidden h-auto  w-full"
     />
 
   </div>

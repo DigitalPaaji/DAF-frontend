@@ -323,7 +323,7 @@ useEffect(() => {
         <div
           className="absolute bottom-6 left-5 sm:bottom-12 sm:left-10 lg:bottom-16 lg:left-16"
           style={{
-            zIndex: 60,
+          
             maxWidth: isMobile ? 250 : 320,
           }}
         >
