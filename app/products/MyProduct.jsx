@@ -160,7 +160,9 @@ useEffect(()=>{
 
 return (
     <div className='min-h-screen'>
-     
+         <div className='h-16  lg:h-20 bg-[#fff0abd2]  '>
+
+         </div>
 
 <section className="relative w-full overflow-hidden bg-gray-100 dark:bg-gray-900">
   <div className="relative ">
@@ -174,7 +176,7 @@ return (
       height={600}
       width={2000}
       
-      className="hidden md:block h-auto  w-full"
+      className="hidden lg:block h-auto  w-full"
     />
 
  
@@ -184,7 +186,7 @@ return (
         priority
       height={600}
       width={2000}
-      className=" md:hidden h-auto  w-full"
+      className=" lg:hidden h-auto  w-full"
     />
 
   </div>
